@@ -1,0 +1,33 @@
+stages:
+   - build
+   - test
+   - deploy
+
+build-job:
+    stage: build
+    script:
+        - echo "Hello $GITLAB_USER_LOGIN!" 
+
+
+test-job1:
+    stage: test
+    script:
+        - echo "This job do something" 
+
+
+test-job2:
+    stage: test
+    script:
+        - echo "Hello 2nd test job" 
+        - echo "After echo command complete, it run the sleep command for 10 seconds" 
+        - echo "which simulates the test to run 10 seconds longer than test-job1" 
+        - sleep 10 
+
+
+deploy-prod:
+    stage: deploy
+    script:
+        - echo "This job deploy something from the $CI_COMMIT_BRANCH branch" 
+
+
+
